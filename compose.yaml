@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: cafe
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: local_demo_only
+    volumes:
+      - receipts:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d cafe"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://lab:local_demo_only@db:5432/cafe
+      LAB_DATA: /lab/exports
+    volumes:
+      - ./postgres-reports:/lab/exports
+    ports:
+      - "127.0.0.1:8001:8000"
+volumes:
+  receipts:

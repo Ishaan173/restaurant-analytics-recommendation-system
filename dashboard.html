@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counter • Restaurant Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#182f2b;font:15px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1160px,94%);margin:auto}nav,header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid #ced7cf}b.brand{font-size:23px;letter-spacing:-1px}i{display:inline-block;width:15px;height:15px;border-radius:50%;background:#f08150;margin-right:8px;box-shadow:inset 0 0 0 4px #fbcca8}
+a{color:inherit;font-weight:600;text-underline-offset:4px}header{margin:28px 0 20px}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1.6px}h2{font-size:19px;letter-spacing:-.45px}small,p{font-size:13px;color:#536c64}p{margin-top:5px}
+.grid,.stats{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:16px}.stats{grid-template-columns:repeat(4,1fr);background:#123e36;color:white;padding:23px 6px;border-radius:18px}.stats div{padding:0 21px;border-left:1px solid #477066}.stats div:first-child{border:0}.stats small{color:#c6e0d6}.stats b{display:block;font-size:clamp(21px,2.5vw,32px);letter-spacing:-.8px}.stats div:first-child b{color:#ffc49b}
+article,details{background:white;border:1px solid #dde4da;border-radius:18px;padding:21px;min-width:0}button,select{font:inherit;border-radius:9px;border:1px solid #bfd0c3;background:white;color:inherit;padding:7px 11px;cursor:pointer}button{background:#ffbc8e;color:#263930;font-weight:650;border:0;padding:11px 19px}button:hover{background:#ffa670}button:disabled{opacity:.5}select{font-size:13px}
+.bar{display:grid;grid-template-columns:82px 1fr 88px;align-items:center;gap:6px;margin:12px 0;font-size:14px}.bar span:last-child{text-align:right;font-weight:600}.rail{background:#eff3ed;border-radius:6px}.rail div{background:#36866f;height:12px;border-radius:6px}.bar:first-child .rail div{background:#ed8e56}#bars{margin-top:18px}.columns{display:flex;gap:6px;height:145px;margin-top:14px}.col{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;font-size:12px}.col div{background:#6ba895;border-radius:6px 6px 0 0;width:75%;margin:5px 0}.col:nth-last-child(-n+2) div{background:#f49f6a}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 6px}td,th{padding:7px 2px;border-top:1px solid #e6ebe4;text-align:right}th{color:#63776e;font-size:12px;font-weight:500}td:first-child,th:first-child{text-align:left}.tag{background:#e1eee5;padding:4px 10px;border-radius:22px;font-weight:600;font-size:12px}.warn{color:#a13f0f;font-weight:bold}#pair{font-size:21px;font-weight:650;margin:10px 0 2px}.rule{border-top:1px solid #dde4da;margin:18px 0}
+dialog{border:none;border-radius:18px;padding:25px;color:inherit;width:min(440px,93%)}dialog::backdrop{background:#102b2780}label{display:flex;gap:10px;padding:8px 0}label span{margin-left:auto}input{accent-color:#21674f}footer{padding:12px 0 35px}summary{cursor:pointer}#feedback{color:#90411a}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:14px 0}.stats div:nth-child(3){border:0}.stats div{padding:0 12px}article{padding:16px}.col{font-size:11px}.columns{gap:2px}.bar{grid-template-columns:70px 1fr 82px}td,th{font-size:12px}}
+</style>
+<nav><b class="brand"><i></i>Counter <small> / Restaurant Lab</small></b><div class="line"><span class="tag">Synthetic data</span><a href="/report">Sales report ↓</a></div></nav>
+<main><header><div><h1>Restaurant overview</h1><p id="status" role="status">Connecting to your practice restaurant…</p></div>
+<button id="add" disabled>＋ Add demo order</button></header>
+<section class="stats">
+<div><small>Demo sales · 6 Jul</small><b id="today">—</b></div><div><small>All receipts</small><b id="orders">—</b></div>
+<div><small>Total sales</small><b id="total">—</b></div><div><small>Forecast · 6–12 Jul</small><b id="next">—</b></div></section>
+<section class="grid"><article><div class="line"><h2>Best sellers</h2><select id="by" aria-label="Rank dishes by"><option value="portions">Portions</option><option value="revenue">Revenue</option></select></div>
+<p>All receipts since 7 Jul 2025</p><div id="bars"></div></article>
+<article><div class="line"><h2>Week ahead</h2><span id="method" class="tag"></span></div><p>Estimated sales in INR · forecast made before opening</p><div id="week" class="columns"></div>
+<table><thead><tr><th>Forecast method</th><th>Average daily error</th></tr></thead><tbody id="scores"></tbody></table><p>Lower is better. We tested four earlier weeks.</p></article>
+<article><h2>Stock watch</h2><p>Portions remaining at the last 28 days’ sales pace</p><table><thead><tr><th>Dish</th><th>Left</th><th>Per day</th><th>Days left</th><th>Action</th></tr></thead><tbody id="stock"></tbody></table><p>Reorder at three days or less. Assumes no deliveries.</p></article>
+<article><div class="line"><h2>Frequently bought together</h2><select id="choice" aria-label="Choose a dish"></select></div><div id="pair"></div><p id="reason"></p><div class="rule"></div>
+<h2>Who might come back?</h2><p>Current groups and how often similar guests returned within 30 days</p><table><thead><tr><th>Group</th><th>Now</th><th>Past sample</th><th>Returned</th></tr></thead><tbody id="groups"></tbody></table><p>Rates are hidden for samples below 30 people. These are group estimates.</p></article></section>
+<footer><div class="line"><small>Simulated business date · 6 July 2026 · All amounts in INR</small><a href="/docs">Explore the API ↗</a></div></footer></main>
+<dialog id="basket"><form id="form"><div class="line"><h2>Add demo order</h2><button id="cancel" type="button">Close</button></div><p>Customer 1 · one portion per selection. Saving changes the practice database.</p><div id="options"></div><p id="feedback" role="alert"></p><button id="save">Save order</button></form></dialog>
+<script>
+const el=id=>document.getElementById(id), num=n=>n.toLocaleString('en-IN'), money=n=>'₹'+num(n);
+let data,loading=false;
+function ranking(){
+ const key=el('by').value,items=[...data.ranking].sort((a,b)=>b[key]-a[key]);
+ el('bars').innerHTML=items.map(t=>'<div class="bar"><span>'+t.dish+'</span><div class="rail"><div style="width:'+100*t[key]/items[0][key]+'%"></div></div><span>'+(key=='portions'?num:money)(t[key])+'</span></div>').join('');
+}
+function pairing(){
+ const pair=data.pairs.find(p=>p.dish==el('choice').value);
+ el('pair').textContent=pair?pair.dish+' + '+pair.suggestion:'No strong match yet';
+ el('reason').textContent=pair?pair.confidence_pct+'% of '+pair.dish+' orders included '+pair.suggestion+' ('+num(pair.together)+' receipts). That’s '+pair.lift+'× the usual rate.':'A match needs 30 shared receipts and a rate at least 10% above usual.';
+}
+function render(d){
+ data=d;
+ el('status').textContent=d.database+' · '+d.new_orders+' demo orders · Refreshes every 5 seconds';
+ el('today').textContent=money(d.today);el('orders').textContent=num(d.orders);el('total').textContent=money(d.revenue);el('next').textContent=money(d.forecast);
+ el('method').textContent=d.method;el('add').disabled=false;
+ if(!el('choice').options.length){
+ el('choice').innerHTML=Object.keys(d.menu).map(x=>'<option>'+x+'</option>').join('');
+ el('options').innerHTML=Object.entries(d.menu).map(([name,price])=>'<label><input type="checkbox" name="dish" value="'+name+'">'+name+'<span>'+money(price)+'</span></label>').join('');
+ }
+ ranking();pairing();
+ const max=Math.max(...d.week.map(w=>w.forecast));
+ el('week').innerHTML=d.week.map((w,i)=>'<div class="col" title="'+money(w.forecast)+'">'+(w.forecast/1000).toFixed(1)+'k<div style="height:'+100*w.forecast/max+'px"></div>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'</div>').join('');
+ el('scores').innerHTML=Object.entries(d.errors).sort((a,b)=>a[1]-b[1]).map(([name,v])=>'<tr><td>'+name+'</td><td>'+money(Math.round(v))+'</td></tr>').join('');
+ el('stock').innerHTML=d.stock.map(s=>'<tr><td>'+s.dish+'</td><td>'+s.portions_left+'</td><td>'+s.per_day+'</td><td>'+s.days_left+'</td><td class="'+(s.action=='OK'?'':'warn')+'">'+s.action+'</td></tr>').join('');
+ el('groups').innerHTML=d.groups.map(g=>'<tr><td>'+g.segment+'</td><td>'+g.customers+'</td><td>'+(g.sample??'—')+'</td><td>'+(g.sample>=30?g.rate+'%':'—')+'</td></tr>').join('');
+}
+async function refresh(){
+ if(loading)return;loading=true;
+ try{const res=await fetch('/summary',{cache:'no-store'});if(!res.ok)throw Error();render(await res.json())}
+ catch{el('status').textContent='Disconnected. Start the server to refresh the numbers.';el('add').disabled=true}
+ finally{loading=false}
+}
+el('choice').onchange=pairing;el('by').onchange=ranking;
+el('add').onclick=()=>{el('form').reset();el('feedback').textContent='';el('basket').showModal()};
+el('cancel').onclick=()=>el('basket').close();
+el('form').onsubmit=async e=>{
+ e.preventDefault();const dishes=new FormData(e.target).getAll('dish');
+ if(!dishes.length){el('feedback').textContent='Pick at least one dish.';return}
+ el('save').disabled=true;
+ try{const res=await fetch('/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer:1,dishes})});
+ if(!res.ok){el('feedback').textContent=res.status===409?'A dish is sold out. Try another.':'Check the ledger before retrying.';return}
+ el('basket').close();await refresh()}
+ catch{el('feedback').textContent='Connection lost. Check the ledger before retrying.'}
+ finally{el('save').disabled=false}
+};
+refresh();setInterval(refresh,5000)
+</script></html>

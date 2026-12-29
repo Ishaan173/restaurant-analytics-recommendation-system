@@ -1,0 +1,21 @@
+POWER BI DESKTOP | SYNTHETIC SALES | INR
+Load data/sales.csv as a table named sales. Choose Modeling > New measure.
+Paste one formula at a time and press Enter. Repeat for the next measure.
+
+Total Sales = SUM(sales[revenue])
+
+Orders = DISTINCTCOUNT(sales[receipt])
+
+Portions = SUM(sales[quantity])
+
+Average Bill = DIVIDE([Total Sales], [Orders])
+
+Give Total Sales and Average Bill an INR currency format.
+When you select one dish, Average Bill means spending on that selected dish
+per receipt containing it. Clear all filters for the overall average bill.
+
+Optional second page
+Load data/stock.csv as stock. Create a table visual with dish, portions_left,
+per_day, days_left and action. Use Don't summarize for those numeric fields.
+Sort by days_left ascending. Keep this snapshot separate from sales.
+Use Home > Refresh after a new demo order.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Lab • Your first five weeks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#17352e;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+main{max-width:910px;margin:auto;padding:28px 18px 70px}header{padding:34px 36px;background:#103e36;color:white;border-radius:22px}h1{font-size:clamp(33px,5.5vw,50px);letter-spacing:-1.9px;line-height:1.08;margin:12px 0}header p{color:#daeee4;max-width:620px}header small{color:#ffc79e;text-transform:uppercase;font-weight:bold;letter-spacing:2px}
+a{color:#17634f;font-weight:650;text-underline-offset:3px}.primary{background:#ffc290;color:#113831;text-decoration:none;padding:11px 17px;border-radius:9px;display:inline-block;margin:4px 8px 4px 0}header a:not(.primary){color:#fff}nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:15px 2px 23px;font-size:14px}
+section,details.topic{background:#fff;padding:23px 30px;border-radius:18px;border:1px solid #dce3da;margin:14px 0}section h2{margin:0 0 8px;letter-spacing:-.7px}h3{margin:22px 0 6px;line-height:1.3;font-size:19px}
+p{margin:8px 0 14px}ol,ul{padding-left:24px;margin:8px 0 15px}li{padding-left:5px;margin:7px 0}li::marker{color:#24705b;font-weight:700}
+summary{cursor:pointer;color:#143e34;font-size:21px;font-weight:700;line-height:1.45;letter-spacing:-.35px}summary small{color:#357763;letter-spacing:.6px;font-size:12px;text-transform:uppercase;margin-right:10px;white-space:nowrap}
+code{font:14px/1.6 Consolas,monospace;background:#edf2ed;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{background:#143d34;color:#e9f8f0;padding:14px 18px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}
+.tip,label{padding:13px 16px;border-radius:10px;display:block;background:#fff2df;margin:12px 0}.tip b{color:#88400b}label{background:#eaf4eb;cursor:pointer;font-weight:600}input{accent-color:#1d775e;width:18px;height:18px;vertical-align:middle;margin:0 10px 2px 0}
+.light,footer{color:#506c61;font-size:14px}.answer{border-left:3px solid #88b5a7;padding:5px 16px;margin-bottom:15px}.answer summary{font-size:16px}progress{accent-color:#337762;width:128px;height:10px}aside{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:0 4px}button{color:#225a49;background:transparent;border:1px solid #aac1b7;border-radius:7px;cursor:pointer;padding:6px 12px}footer{padding:12px 5px}strong{font-weight:650}
+@media(max-width:550px){header,section,details.topic{padding:18px}summary small{display:block}main{padding:14px 10px}body{font-size:15px}}
+@media print{nav,button,aside{display:none}body,header,header p,header small,header a:not(.primary),pre{background:white;color:black}main{padding:0}section,details.topic{padding:8px;border:0}h3,summary{break-after:avoid}li,pre,label{break-inside:avoid}details.topic{break-before:page}}
+</style></head><body><main>
+<header><small>Restaurant Lab &nbsp; / &nbsp; Windows guide</small><h1>From your first receipt<br>to a working dashboard</h1>
+<p>You’re running a practice café. Try a sale, follow the money, then learn the code one question at a time. Every customer and order here is fictional.</p>
+<a class="primary" href="http://127.0.0.1:8000/" target="_blank">Open my dashboard ↗</a> <a href="#startup">How to start it</a></header>
+<nav><a href="#today">First 5 minutes</a><a href="#one">1 · Receipts</a><a href="#two">2 · SQL</a><a href="#three">3 · Predictions</a><a href="#four">4 · Power BI</a><a href="#five">5 · Portfolio</a><a href="#help">Help</a></nav>
+<aside><span><progress value="0" max="6"></progress> &nbsp; <b id="done">0 of 6</b> checkpoints</span><button onclick="document.querySelectorAll('details').forEach(d=>d.open=true);window.print()">Print all lessons</button></aside>
+<section id="today"><h2>Start here. Sell a ₹180 meal.</h2>
+<p>Open the dashboard above. If it doesn’t load, follow the startup box below. You can do this exercise without opening any code.</p>
+<ol><li>Look at <b>Demo sales</b> and <b>All receipts</b>. Write down both numbers.</li>
+<li>Click <b>＋ Add demo order</b>.</li>
+<li>Tick <b>Burger</b> for ₹120.</li>
+<li>Tick <b>Fries</b> for ₹60.</li>
+<li>Click <b>Save order</b> once. Scroll to <b>Stock watch</b>.</li></ol>
+<div class="tip"><b>What should change?</b> Sales rise by ₹180. The receipt count rises by one. You used one burger and one fries portion. On a fresh copy that means 16,665 receipts, 84 burgers and 44 portions of fries left. The forecast stays fixed because it was made before opening.</div>
+<label><input type="checkbox">I can explain why two dishes make just one receipt.</label></section>
+<section id="startup"><h2>How to start it again</h2>
+<ol><li>Open the <b>RestaurantLab</b> folder in File Explorer. If you’re using the ZIP, right-click it → <b>Extract All</b> → choose a short folder in Documents → <b>Extract</b>. Open the extracted folder. Use the same copy each time so you keep your orders.</li>
+<li>Double-click <b>02-start-dashboard.cmd</b>. The first run needs internet. It creates a private Python toolbox called <code>.venv</code> inside the project and installs the packages listed in <code>requirements.txt</code>. You can read the launcher in Notepad first.</li>
+<li>Wait until the window says <b>Application startup complete</b>. Leave it open. Click <a href="http://127.0.0.1:8000/" target="_blank">the local dashboard</a> or type <code>http://127.0.0.1:8000</code> into your browser. If it already works, skip launching a second copy.</li>
+<li>To stop a server you started, click its terminal and press <b>Ctrl+C</b>. Your receipts stay in <code>data/restaurant.db</code>. The project always uses a pretend Monday, 6 July 2026, so everyone can compare the same answers.</li></ol>
+<p class="light">The source files and working example are supplied. Your job is to follow the receipts, write your own small changes and check them. The next five weeks are a suggested pace. Do one small section per sitting.</p></section>
+<details class="topic" id="one" open><summary><small>Week 01</small> Read three receipts and edit your first line</summary>
+<h3>Day 1 · Start with a tiny table</h3>
+<ol><li>In <b>RestaurantLab</b>, double-click <b>01-first-sale.cmd</b>. This smaller example only needs Python 3.13. It starts fresh every time.</li>
+<li>Read the three lines. Burger sold 3 portions for ₹360. Fries sold 2 for ₹120. Pizza sold 1 for ₹300. Total sales were ₹780. Press any key to close it.</li>
+<li>Check it yourself. One receipt contains 2 burgers and fries. Another has pizza. The third has a burger and fries. Count the receipts, the rows and the portions separately.</li></ol>
+<details class="answer"><summary>Show the answer</summary>3 receipts, 5 rows and 6 portions. A row records one kind of dish on one receipt. Its quantity tells you how many portions were sold.</details>
+<h3>Day 2 · Open your code</h3>
+<ol><li>Get <a href="https://code.visualstudio.com/download" target="_blank">Visual Studio Code for Windows</a> if you don’t have it. Use the Windows user installer for your computer. On a managed PC, ask the device owner to help if installation needs permission.</li>
+<li>Open VS Code. Click <b>File → Open Folder</b>. Select the folder containing <code>first_sale.py</code> and click <b>Select Folder</b>. The left sidebar lists your files.</li>
+<li>Click <code>first_sale.py</code>. Find <code>(2, "Pizza", 1, 300)</code>. Change the <b>1</b> to <b>2</b>. Press <b>Ctrl+S</b> to save. Run <b>01-first-sale.cmd</b> again in File Explorer.</li>
+<li>Predict the total before reading the screen. You just sold an extra ₹300 pizza. Check for <b>₹1,080</b>. Change 2 back to 1 and save. This practice table is separate from your dashboard.</li></ol>
+<h3>Days 3–5 · See what SQL does</h3>
+<p>Click <code>best_sellers.sql</code>. SQL is how you ask a database a question. <code>GROUP BY dish</code> puts matching dishes together. <code>SUM(quantity)</code> counts portions. <code>SUM(quantity * price)</code> adds up money. <code>DESC</code> puts the largest answer first.</p>
+<p>Change <code>ORDER BY portions DESC, dish</code> to <code>ORDER BY revenue DESC, dish</code>. Save and run the tiny example. Which item moved to second place? Restore the original line.</p>
+<label><input type="checkbox">I changed one receipt, predicted the answer and checked it.</label></details>
+<details class="topic" id="two"><summary><small>Week 02</small> Ask 16,664 receipts a business question</summary>
+<h3>Days 1–2 · Set up your own coding window</h3>
+<p>In VS Code click <b>Terminal → New Terminal</b>. A terminal is a box where you type instructions. Choose <b>PowerShell</b> from the terminal menu. Click inside the box, paste one line at a time and press Enter. Wait for each line to finish. If you already ran the launcher in this folder, skip the first two lines.</p>
+<pre>&amp; "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe store.py
+.\.venv\Scripts\python.exe practice.py</pre>
+<p>The first line uses the Python 3.13 location found on this computer. On a different PC with the Python launcher, use <code>py -3.13 -m venv .venv</code> instead. Every command starting with <code>.\.venv</code> runs inside this project's toolbox.</p>
+<div class="tip"><b>What did that do?</b> <code>store.py</code> makes a database if it’s empty and runs your SQL. <code>practice.py</code> reads it with Pandas, a Python tool that works with tables. On a fresh run you have 16,664 receipts and 33,809 rows. Adding a demo sale changes the counts.</div>
+<h3>Days 3–4 · Write your own calculation</h3>
+<ol><li>Click <code>practice.py</code>. Go to the last line. Type the following and save with <b>Ctrl+S</b>.</li></ol>
+<pre>print(sales.groupby("dish").revenue.sum().sort_values(ascending=False))</pre>
+<p>Run <code>.\.venv\Scripts\python.exe practice.py</code> again. In the dashboard find <b>Best sellers</b>, click <b>Portions → Revenue</b> and compare.</p>
+<p>Before practice orders, burgers win by portions with 7,525. Pizza wins by revenue with ₹17,18,100. A pizza costs more. You would need the cost of making each dish to work out profit.</p>
+<h3>Day 5 · Check your receipts</h3>
+<p>Add these two lines to <code>practice.py</code>, save and rerun. You should see zero duplicate dish rows on the same receipt and zero missing cells.</p>
+<pre>print(sales.duplicated(["receipt", "dish"]).sum())
+print(sales.isna().sum().sum())</pre>
+<label><input type="checkbox">My Python ranking matches the dashboard and I know why the winner changes.</label></details>
+<details class="topic" id="three"><summary><small>Week 03</small> Predict sales, pair dishes and plan stock</summary>
+<h3>Day 1 · Make a recommendation</h3>
+<p>Scroll to <b>Frequently bought together</b>. Choose <b>Burger</b>, then <b>Pizza</b>. In the original data, 74.1% of burger receipts include fries. That’s 2.02 times the usual fries rate, called <b>lift</b>. For pizza, the suggestion changes to lemonade. Wrap has no strong match.</p>
+<p>Open <code>analysis.py</code> and press <b>Ctrl+F</b>. Search for <code>def pairings</code>. The code needs at least 30 shared receipts and lift of 1.10 or more. These patterns were deliberately put into the synthetic data. They give you an idea for a menu test, not proof the offer increases sales.</p>
+<h3>Day 2 · Find guests who might return</h3>
+<p>In <b>Who might come back?</b>, read the <b>Regular</b> row. We took a snapshot 30 days earlier, then checked which people came back. Of 354 past regulars, about 62% returned. That’s a clue about a group. It cannot tell you what one person will do.</p>
+<p>Open <code>data/customers.csv</code> in VS Code. <code>customer</code> is a fake ID. <code>visits</code> counts receipts and <code>days_away</code> measures time since the last one. In <code>analysis.py</code>, find <code>def customers</code>. A regular has at least 5 visits and last came within 14 days. More than 30 days away means inactive. A recent one-time visitor is in First visit. Everyone else is Occasional. The dashboard hides rates for groups with fewer than 30 past examples.</p>
+<h3>Day 3 · Estimate when fries run out</h3>
+<p>Before practice orders there are 45 portions. The last 28 complete days averaged 20.61 portions daily. Divide 45 by 20.61 to get about <b>2.18 days</b>. The example restaurant reorders at three days or less. It counts ready-to-sell portions and assumes no deliveries or waste.</p>
+<p>Try your own rule in <code>practice.py</code>. Add these lines, save and run. Which dishes would you order if deliveries took five days?</p>
+<pre>from analysis import stock
+table = stock(sales)
+print(table.loc[table.days_left &lt;= 5, ["dish", "days_left"]])</pre>
+<h3>Days 4–5 · Let three forecasts compete</h3>
+<ol><li>In your terminal run the tests below. They use a temporary copy and leave your orders alone.</li></ol>
+<pre>.\.venv\Scripts\python.exe check.py</pre>
+<p>Look for <b>PASS</b>. Check <b>Week ahead</b> on the dashboard. For each day we tried copying last week, averaging the last four matching weekdays, and asking XGBoost to learn patterns from weekday and earlier sales. Each model predicted seven days at a time. We repeated that on four past weeks, using only sales known before each week.</p>
+<p>If you predicted ₹900 and sold ₹1,000, your error was ₹100. <b>MAE</b> means average absolute error. The smallest error wins. In the tested example, the daily errors were ₹1,846 for last week, ₹1,290 for the four-week average and ₹1,572 for XGBoost. The winner predicts <b>₹1,02,800 for 6–12 July 2026</b>. These four weeks help select a model. They don’t guarantee future performance.</p>
+<div class="tip"><b>Interview challenge</b> Explain why you chose the average even though you trained XGBoost. For a stronger project, reserve another week that no one uses to choose the winner and score the chosen method only once on that week.</div>
+<label><input type="checkbox">I can explain a recommendation, a stock warning and the winning forecast.</label></details>
+<details class="topic" id="four"><summary><small>Week 04</small> Connect the browser, reports and Power BI</summary>
+<h3>Day 1 · Follow an order through the app</h3>
+<ol><li>Start the dashboard. Open <a href="http://127.0.0.1:8000/docs" target="_blank">the API controls</a>. An API is a way for another program to ask yours for information or send it an order.</li>
+<li>Expand <b>GET /summary</b> → <b>Try it out</b> → <b>Execute</b>. Find the number next to <code>orders</code> in the response.</li>
+<li>To record one extra practice order, expand <b>POST /orders</b>. Click <b>Try it out</b>, replace the request body with the following and click <b>Execute</b> once.</li></ol>
+<pre>{"customer": 2, "dishes": ["Pizza", "Lemonade"]}</pre>
+<p>You should get code <b>201</b> and ₹350. Within about five seconds, the browser should show one more order. This is a local simulation. No real restaurant is connected. If you later connect your restaurant app, send fake test orders first. The demo accepts one of each selected dish, and repeated requests create new sales.</p>
+<h3>Day 2 · Inspect the automated report</h3>
+<p>Click <b>Sales report ↓</b>. Open the downloaded text file. Compare it with <code>data/report.txt</code>. The app rewrites its local report and seven CSV files at startup and after each successful order. The last full week earned ₹1,06,170 from 361 receipts. Today’s practice orders appear separately. A downloaded copy remains a snapshot. The app sends no email.</p>
+<h3>Days 3–4 · Make your own Power BI page</h3>
+<ol><li>Install <a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop" target="_blank">Power BI Desktop</a> using the Microsoft Store option or the official installer. Open it and select <b>Blank report</b>. The included browser dashboard already works without Power BI.</li>
+<li>Click <b>Home → Get data → Text/CSV</b>. Open <b>RestaurantLab → data → sales.csv</b>. Check the comma separator and click <b>Transform Data</b>. Set <code>sold_on</code> to Date, <code>receipt</code> to Text, and <code>quantity</code>, <code>price</code> and <code>revenue</code> to Whole Number. Click <b>Close &amp; Apply</b>.</li>
+<li>In the Data pane select <b>sales</b>. Click <b>Modeling → New measure</b>. Replace the formula with the first line below and press Enter. Repeat with the second line as a separate measure. You can find two more in <code>power-bi.txt</code>.</li></ol>
+<pre>Total Sales = SUM(sales[revenue])
+Orders = DISTINCTCOUNT(sales[receipt])</pre>
+<ol start="4"><li>Click a blank spot on the page. Choose a <b>Card</b> visual. Drag <b>Total Sales</b> into the card. Add another card for <b>Orders</b>. With no filters these should match the browser totals. Set display units to None if the values appear rounded.</li>
+<li>Click blank space → <b>Clustered bar chart</b>. Drag <b>dish</b> to the Y-axis and <b>quantity</b> to the X-axis. Select Sum. Sort descending by quantity from the chart’s three dots.</li>
+<li>Add a <b>Line chart</b>. Put <b>sold_on</b> on the X-axis and <b>Total Sales</b> on the Y-axis. Choose the date itself for daily points. Add a <b>Slicer</b> with <b>dish</b>. Click Pizza to test it, then clear the filter.</li>
+<li>Click <b>File → Save As</b> and name the report <code>Restaurant.pbix</code>. You just built the Power BI part. After a demo order click <b>Home → Refresh</b> to import the updated CSV.</li></ol>
+<h3>Day 5 · Explain the design</h3>
+<p>Trace one receipt out loud. The browser sends it to FastAPI. Python saves it in a SQL table. Pandas adds up sales and updates the CSV files. The browser checks for new totals every five seconds. Power BI reads the CSV when you refresh it.</p>
+<label><input type="checkbox">I saved my Power BI report and checked its totals against the app.</label></details>
+<details class="topic" id="five"><summary><small>Week 05</small> Try PostgreSQL and prepare your résumé</summary>
+<h3>Days 1–2 · Run a separate copy using Docker</h3>
+<p>SQLite stores your practice data in one file. PostgreSQL runs as a separate database service. Docker starts that service and the Python app together. This optional exercise needs a computer that supports Docker Desktop. The local example above runs independently.</p>
+<ol><li>Read <a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank">Docker’s Windows installation guide</a> with the computer owner. Check the system requirements. Install Docker Desktop if appropriate, open it and wait for the engine to start. If Windows needs administrator changes, get the device owner’s help.</li>
+<li>From the project terminal run these lines separately. The first build downloads the software and may take several minutes.</li></ol>
+<pre>docker compose up --build -d
+docker compose ps</pre>
+<ol start="3"><li>Wait for the database to be healthy and the API to be running. Open <a href="http://127.0.0.1:8001/" target="_blank">the PostgreSQL dashboard on port 8001</a>. Check the word <b>PostgreSQL</b> below the title. It starts with its own synthetic receipts. Your earlier SQLite orders stay in the other copy.</li>
+<li>Run this SQL check from the terminal. The output should match <b>All receipts</b> on port 8001. Add a demo order and rerun it.</li></ol>
+<pre>docker compose exec db psql -U lab -d cafe -c "SELECT COUNT(DISTINCT receipt) FROM sales;"</pre>
+<p>For this version, the reports go in <code>postgres-reports</code>. Run <code>docker compose down</code> to stop it and keep the saved database. The bundled password is a public example for this isolated demo. Keep this project on your own computer. It has no login or production protections.</p>
+<h3>Days 3–4 · Make one part yours</h3>
+<p>Choose a question the owner didn’t ask yet. For example, do weekend orders earn more per receipt? Add these lines to <code>practice.py</code>. Before running it, guess which group wins.</p>
+<pre>bills = sales.groupby(["sold_on", "receipt"]).revenue.sum().reset_index()
+bills["weekend"] = bills.sold_on.dt.dayofweek &gt;= 5
+print(bills.groupby("weekend").revenue.mean().round(2))</pre>
+<p>False means weekdays. True means weekends. Write down your result, the dates, and one reason the synthetic pattern may differ from a real café. Try replacing <code>mean()</code> with <code>median()</code>. Explain what changes.</p>
+<h3>Day 5 · Prepare a one-minute demo</h3>
+<ol><li>Take a screenshot of the best sellers chart and another of your own Power BI report. Keep personal tabs, account names and local paths out of the pictures.</li>
+<li>Open <code>README.md</code> in VS Code. Add your question, code changes, results and what you learned. Save the screenshots next to it. Keep a local portfolio copy with the source files, guide and your report. Exclude <code>.venv</code>, database files and any private information.</li>
+<li>Practise showing one sale, the changed stock, and why the simpler forecast won. Be ready to explain one thing you wrote yourself and which parts came from the guided example.</li></ol>
+<div class="tip"><b>Résumé example after you finish the exercises</b><br>Analyzed 16,664 synthetic restaurant orders with Python and SQL, compared three sales forecasts across four validation weeks, and built a Power BI report to explore revenue and item demand.</div>
+<p>Use only tools you actually ran and can explain. You can say “tested an AI-assisted prototype” if you mostly explored the supplied code. Avoid claims of real revenue gains or improved customer retention.</p>
+<label><input type="checkbox">I can demonstrate my own change and describe how I tested it.</label></details>
+<details class="topic" id="help"><summary><small>Help</small> If something gets stuck</summary>
+<h3>“Python was not found”</h3><p>On this PC the plain <code>python</code> shortcut pointed to the Store. Use the launchers or the full command in Week 2. On another machine use an official <a href="https://www.python.org/downloads/windows/">Python for Windows</a> 3.13 installation and confirm that <code>py -3.13 --version</code> prints a version.</p>
+<h3>“This site can’t be reached” or “address already in use”</h3><p>Keep the server window open. Wait for startup to finish. Make sure you opened port 8000 for the local version or 8001 for Docker. If 8000 is already showing Restaurant Lab, use that window. If another app owns that port, use the command below after setting up Week 2. Then open <a href="http://127.0.0.1:8010/">port 8010</a>. Use that port for the API too.</p>
+<pre>.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8010</pre>
+<h3>“No module named …” or a library won’t load</h3><p>Check your internet connection. Run the second line in Week 2 again. If a security setting blocks a library, keep the protection in place and ask the device owner for help. If XGBoost cannot load, the dashboard can compare the two simpler forecasts. Only claim XGBoost results if it appears in your scores.</p>
+<h3>“Permission denied” when writing a CSV</h3><p>Close any spreadsheet program holding the CSV open. A receipt can be saved before its report is written. Restart the app and check the total before trying the order again.</p>
+<h3>Need a fresh set of receipts?</h3><p>Keep the old copy. Extract the zip into a new empty folder, stop your previous server, then run the launcher from the new folder. Never use the same project folder for two servers at once.</p>
+<h3>Where do I read more?</h3>
+<p><a href="https://code.visualstudio.com/docs/terminal/basics">VS Code terminal</a> · <a href="https://fastapi.tiangolo.com/tutorial/first-steps/">FastAPI</a> · <a href="https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-connect-to-data">Power BI data import</a> · <a href="https://docs.docker.com/reference/cli/docker/compose/up/">Docker Compose</a></p></details>
+<footer>Restaurant Lab · Fictional data in INR · Checkmarks save in this browser when local storage is available. <a href="#today">Back to the first sale ↑</a></footer>
+</main><script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+function update(){let n=boxes.filter(b=>b.checked).length;document.querySelector('progress').value=n;document.getElementById('done').textContent=n+' of '+boxes.length}
+boxes.forEach((b,i)=>{try{b.checked=localStorage.getItem('restaurant-guide-'+i)==='yes'}catch{}
+b.onchange=()=>{try{localStorage.setItem('restaurant-guide-'+i,b.checked?'yes':'no')}catch{}update()}});update()
+function reveal(){const item=document.getElementById(location.hash.slice(1));if(item&&item.tagName==='DETAILS'){item.open=true;item.scrollIntoView()}}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{const item=document.querySelector(a.hash);if(item.tagName==='DETAILS')item.open=true}))
+window.addEventListener('hashchange',reveal);reveal();
+</script></body></html>
