@@ -1,0 +1,16 @@
+.venv/
+data/
+postgres-reports/
+__pycache__/
+.env
+*.pyc
+*.db
+.env.*
+*.sqlite*
+*.gguf
+.venv*/
+*.log
+.ruff_cache/
+.pytest_cache/
+Thumbs.db
+.DS_Store
